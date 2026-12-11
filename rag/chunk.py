@@ -82,6 +82,8 @@ def _snap_end(text: str, start: int, window_end: int) -> int:
     """
     window = text[start:window_end]
     floor = int(len(window) * 0.6)
+    # rfind 取后 40% 里的最后一个断点，所以空格多也不会切在块的开头。
+    # 先换行、后空格：有换行就不用空格；没有换行才在最后一个词边界停下。
     for separator in ("\n\n", "\n", " "):
         at = window.rfind(separator, floor)
         if at != -1:
