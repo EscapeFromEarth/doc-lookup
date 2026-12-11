@@ -8,7 +8,13 @@
 from __future__ import annotations
 
 import random
+import sys
 from pathlib import Path
+
+# 直接 python rag/try_index.py 时，sys.path 里是 rag 目录，外面的包名 rag 找不到。
+# 把项目根目录放进去，和 python -m rag.try_index 一样能 import rag。
+if __package__ in {None, ""}:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from rag.store import open_collection, vector_search
 
