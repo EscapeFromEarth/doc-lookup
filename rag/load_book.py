@@ -83,6 +83,8 @@ def _label_for_page(page_index: int, markers: list[tuple[int, str]]) -> tuple[st
     """
     chapter = "Front matter"
     section = "Front matter"
+    # markers 已按起始页排序，截断点可以二分。章名仍要从该点往前找：
+    # Summary / Exercises 不带章号，不能直接拿二分命中的那一条。
     for start, name in markers:
         if start > page_index:
             break
