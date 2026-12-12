@@ -95,13 +95,14 @@ def _label_for_page(page_index: int, markers: list[tuple[int, str]]) -> tuple[st
 
 
 def _chapter_name(title: str) -> str:
-    """把书签标题收成用来过滤的章名。
+    """收成用来过滤的章名。书签原文留在 section，不放进这个字段。
 
-    章标题原样保留。节标题收成 "Chapter 3" 这种短名字，
-    同一章的 3.1、3.2 才能用同一个 chapter 字段滤到一起。
+    「1. Introduction...」和「1.1 Introduction」都必须得到 Chapter 1。
+    章标题若原样留下，按 Chapter 1 过滤会漏掉章首页。
     """
-    if _CHAPTER_TITLE.match(title):
-        return title
+    chapter = _CHAPTER_TITLE.match(title)
+    if chapter:
+        return f"Chapter {chapter.group(1)}"
     section = _SECTION.match(title)
     if section:
         return f"Chapter {section.group(1)}"
