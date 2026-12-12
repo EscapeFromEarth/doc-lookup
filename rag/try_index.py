@@ -2,6 +2,7 @@
 
 运行：python -m rag.try_index
 先随机打印几条原文和对应向量，再逐句输入问题。空行结束。
+同一句会并排列出向量、BM25、以及向量:BM25 = 3:1 的混合结果。
 向量很长，只打印前几个数和总维数。原文也只打印开头一段。
 """
 
@@ -16,6 +17,8 @@ from pathlib import Path
 if __package__ in {None, ""}:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from rag.bm25_search import BM25Index
+from rag.hybrid import hybrid_search
 from rag.store import open_collection, vector_search
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,14 +29,15 @@ VECTOR_PREVIEW = 8
 
 def main() -> None:
     collection = open_collection(INDEX_DIR)
+    bm25 = BM25Index.from_collection(collection)
     print(f"stored={collection.count()}")
     show_random(collection, n=3)
-    print("\n输入问题看最接近的 3 块，直接回车结束。")
+    print("\n输入问题，看向量、BM25、混合检索各自的前 3 块。直接回车结束。")
     while True:
         query = input("query> ").strip()
         if not query:
             break
-        show_hits(collection, query, k=3)
+        show_hits(collection, bm25, query, k=3)
 
 
 def show_random(collection, n: int) -> None:
@@ -53,19 +57,26 @@ def show_random(collection, n: int) -> None:
     _print_rows(rows)
 
 
-def show_hits(collection, query: str, k: int) -> None:
-    hits = vector_search(collection, query, k=k)
+def show_hits(collection, bm25: BM25Index, query: str, k: int) -> None:
     print(f"\nquery: {query}")
-    if not hits:
-        print("没有结果")
-        return
-    for rank, hit in enumerate(hits, start=1):
-        print(
-            f"[{rank}] distance={hit['distance']:.4f} id={hit['id']} "
-            f"chapter={hit['chapter']} section={hit['section']} "
-            f"p{hit['page_start']}-{hit['page_end']}"
-        )
-        print(_clip(hit["text"], TEXT_PREVIEW))
+    # 三种都打出来，方便对照同一句在向量、关键词、3:1 混合下分别落到哪一节。
+    runs = [
+        ("vector", vector_search(collection, query, k=k), "distance"),
+        ("bm25", bm25.search(query, k=k), "score"),
+        ("hybrid", hybrid_search(collection, bm25, query, k=k), "rrf_score"),
+    ]
+    for name, hits, score_key in runs:
+        print(f"\n{name}")
+        if not hits:
+            print("没有结果")
+            continue
+        for rank, hit in enumerate(hits, start=1):
+            print(
+                f"[{rank}] {score_key}={hit[score_key]:.4f} id={hit['id']} "
+                f"chapter={hit['chapter']} section={hit['section']} "
+                f"p{hit['page_start']}-{hit['page_end']}"
+            )
+            print(_clip(hit["text"], TEXT_PREVIEW))
 
 
 def _print_rows(rows) -> None:

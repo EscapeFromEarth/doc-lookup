@@ -1,0 +1,20 @@
+{"query": "What is a null pointer?", "chapter": "Chapter 8", "section_contains": "Initializing Pointers"}
+{"query": "What does the address operator do?", "chapter": "Chapter 8", "section_contains": "Address"}
+{"query": "What does object-oriented programming mean?", "chapter": "Chapter 1", "section_contains": "Object Technology"}
+{"query": "How does a constructor initialize an object?", "chapter": "Chapter 3", "section_contains": "Constructor"}
+{"query": "What is a for iteration statement?", "chapter": "Chapter 5", "section_contains": "for Iteration"}
+{"query": "What is function overloading?", "chapter": "Chapter 6", "section_contains": "Function Overloading"}
+{"query": "What is a reference parameter?", "chapter": "Chapter 6", "section_contains": "Reference"}
+{"query": "How do you declare and use an array?", "chapter": "Chapter 7", "section_contains": "arrays"}
+{"query": "What is a pointer variable?", "chapter": "Chapter 8", "section_contains": "Pointer Variable"}
+{"query": "What does the this pointer mean?", "chapter": "Chapter 9", "section_contains": "this Pointer"}
+{"query": "How do you overload the stream insertion operator?", "chapter": "Chapter 10", "section_contains": "Stream Insertion"}
+{"query": "What is inheritance between a base class and a derived class?", "chapter": "Chapter 11", "section_contains": "Base Classes"}
+{"query": "What is a virtual function?", "chapter": "Chapter 12", "section_contains": "Virtual Functions"}
+{"query": "How do you read data from a sequential file?", "chapter": "Chapter 14", "section_contains": "Sequential File"}
+{"query": "What is a sequence container?", "chapter": "Chapter 15", "section_contains": "Sequence Containers"}
+{"query": "What is a lambda expression?", "chapter": "Chapter 16", "section_contains": "Lambda"}
+{"query": "What is exception handling?", "chapter": "Chapter 17", "section_contains": "Exception"}
+{"query": "What is a class template?", "chapter": "Chapter 18", "section_contains": "Class Templates"}
+{"query": "What is a linked list?", "chapter": "Chapter 19", "section_contains": "Linked Lists"}
+{"query": "What is merge sort?", "chapter": "Chapter 20", "section_contains": "Merge Sort"}
