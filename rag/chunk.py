@@ -17,18 +17,21 @@ def chunk_pages(pages: list[dict], size: int = 1000, overlap: int = 200) -> list
     def flush() -> None:
         if not buffer:
             return
-        text = "\n".join(page["text"] for page in buffer)
-        pieces = chunk_fixed(text, size=size, overlap=overlap)
+        text, spans = _join_pages(buffer)
         head = buffer[0]
-        for piece in pieces:
+        for start, end in chunk_fixed(text, size=size, overlap=overlap):
+            piece = text[start:end].strip()
+            if not piece:
+                continue
+            # 一节可以有几十页。页码按这块文字实际落到的页来记，不标整节的起止。
+            page_start, page_end = _pages_covering(spans, start, end)
             chunks.append(
                 {
                     "text": piece,
                     "chapter": head["chapter"],
                     "section": head["section"],
-                    # 这一节可能跨页。页码记首尾，方便回答时标出处。
-                    "page_start": head["page"],
-                    "page_end": buffer[-1]["page"],
+                    "page_start": page_start,
+                    "page_end": page_end,
                 }
             )
         buffer.clear()
@@ -48,15 +51,44 @@ def chunk_pages(pages: list[dict], size: int = 1000, overlap: int = 200) -> list
     return chunks
 
 
-def chunk_fixed(text: str, size: int = 1000, overlap: int = 200) -> list[str]:
-    """滑动窗口切分。下一块从上一块结尾往回退 overlap 个字符再开始。"""
-    text = text.strip()
-    if not text:
+def _join_pages(pages: list[dict]) -> tuple[str, list[tuple[int, int]]]:
+    """拼成一串正文，并记下每一页从第几个字符开始。"""
+    parts: list[str] = []
+    spans: list[tuple[int, int]] = []
+    cursor = 0
+    for index, page in enumerate(pages):
+        if index:
+            parts.append("\n")
+            cursor += 1
+        spans.append((cursor, page["page"]))
+        parts.append(page["text"])
+        cursor += len(page["text"])
+    return "".join(parts), spans
+
+
+def _pages_covering(spans: list[tuple[int, int]], start: int, end: int) -> tuple[int, int]:
+    """这块字符区间盖到的第一页和最后一页。"""
+    page_start = spans[0][1]
+    page_end = spans[0][1]
+    for offset, page in spans:
+        if offset <= start:
+            page_start = page
+        if offset < end:
+            page_end = page
+    return page_start, page_end
+
+
+def chunk_fixed(text: str, size: int = 1000, overlap: int = 200) -> list[tuple[int, int]]:
+    """滑动窗口切分，返回原文里的 [start, end)。下一块从上一块结尾往回退 overlap 个字符。
+
+    不在这里 strip 整段。调用方用返回的下标去对页码，下标必须对着传入的原文。
+    """
+    if not text.strip():
         return []
     if len(text) <= size:
-        return [text]
+        return [(0, len(text))]
 
-    pieces: list[str] = []
+    spans: list[tuple[int, int]] = []
     start = 0
     while start < len(text):
         window_end = min(start + size, len(text))
@@ -65,14 +97,13 @@ def chunk_fixed(text: str, size: int = 1000, overlap: int = 200) -> list[str]:
             snapped = _snap_end(text, start, window_end)
             if snapped > start:
                 end = snapped
-        piece = text[start:end].strip()
-        if piece:
-            pieces.append(piece)
+        if text[start:end].strip():
+            spans.append((start, end))
         if end >= len(text):
             break
         # 至少前进 1 个字符，避免重叠把 start 卡在原地。
         start = max(end - overlap, start + 1)
-    return pieces
+    return spans
 
 
 def _snap_end(text: str, start: int, window_end: int) -> int:

@@ -4,7 +4,7 @@ Chroma 是一个嵌入式向量库，数据放在 data/chroma 目录，不另开
 用到的三个概念：
 
 - Client：连上这个目录的句柄，相当于打开库文件。
-- Collection：库里的一张表。这里整本书放在一张表里，表名是 cpp_how_to_program_10。
+- Collection：库里的一张表。这里整份手册放在一张表里，表名是 myid_cms_2026_2。
 - 一行记录有三部分：id、document（原文）、metadata（章节、页码）。
   向量不由我们填。写入 document 时，Chroma 用自带的小嵌入模型把文字变成向量，
   再用 HNSW 做近似最近邻，不用拿问题向量和每一块逐个算距离。
@@ -19,7 +19,7 @@ from pathlib import Path
 
 import chromadb
 
-COLLECTION = "cpp_how_to_program_10"
+COLLECTION = "myid_cms_2026_2"
 
 
 def open_collection(persist_dir: Path, reset: bool = False):

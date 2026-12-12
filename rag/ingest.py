@@ -1,4 +1,4 @@
-"""把 C++ How to Program 切块后写入本地向量库。
+"""把 MyID 错误码手册切块后写入本地向量库。
 
 运行：python -m rag.ingest
 这一步不做回答。它只准备后面检索要用的库。
@@ -13,7 +13,7 @@ from rag.load_book import load_pages
 from rag.store import open_collection, upsert_chunks
 
 ROOT = Path(__file__).resolve().parents[1]
-PDF_PATH = ROOT / "data" / "books" / "cpp-how-to-program-10.pdf"
+PDF_PATH = ROOT / "data" / "books" / "myid-cms-2026.2-error-codes.pdf"
 INDEX_DIR = ROOT / "data" / "chroma"
 
 

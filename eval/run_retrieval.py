@@ -4,10 +4,11 @@
 section_contains 只用来另外看有没有落到预期小节，不参与 Recall 和 Precision。
 运行：python -m eval.run_retrieval
 
-最近一次（20 题，k=5，RRF 权重向量:BM25 = 3:1）。这里的 recall 是命中率，不是课上的召回率：
-vector: recall@5=1.000 precision@5=0.840 mrr=0.950 top1_section=9/20
-bm25:   recall@5=0.900 precision@5=0.700 mrr=0.835 top1_section=4/20
-rrf:    recall@5=1.000 precision@5=0.830 mrr=0.950 top1_section=9/20
+最近一次（20 题，k=5，RRF 权重向量:BM25 = 3:1，语料是 MyID 错误码手册）。
+后 10 题是改写过的概念问法，不带错误码原文。这里的 recall 是命中率，不是课上的召回率：
+vector: recall@5=0.950 precision@5=0.520 mrr=0.867 top1_section=14/20
+bm25:   recall@5=0.950 precision@5=0.490 mrr=0.863 top1_section=15/20
+rrf:    recall@5=1.000 precision@5=0.540 mrr=0.883 top1_section=14/20
 """
 
 from __future__ import annotations

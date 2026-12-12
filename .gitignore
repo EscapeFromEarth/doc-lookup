@@ -1,8 +1,10 @@
 data/books/
 data/chroma/
+data/saved/
 docs/
 __pycache__/
 *.pyc
 .venv/
 venv/
 .env
+config.json

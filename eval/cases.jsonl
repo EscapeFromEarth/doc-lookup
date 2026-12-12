@@ -1,20 +1,20 @@
-{"query": "What is a null pointer?", "chapter": "Chapter 8", "section_contains": "Initializing Pointers"}
-{"query": "What does the address operator do?", "chapter": "Chapter 8", "section_contains": "Address"}
-{"query": "What does object-oriented programming mean?", "chapter": "Chapter 1", "section_contains": "Object Technology"}
-{"query": "How does a constructor initialize an object?", "chapter": "Chapter 3", "section_contains": "Constructor"}
-{"query": "What is a for iteration statement?", "chapter": "Chapter 5", "section_contains": "for Iteration"}
-{"query": "What is function overloading?", "chapter": "Chapter 6", "section_contains": "Function Overloading"}
-{"query": "What is a reference parameter?", "chapter": "Chapter 6", "section_contains": "Reference"}
-{"query": "How do you declare and use an array?", "chapter": "Chapter 7", "section_contains": "arrays"}
-{"query": "What is a pointer variable?", "chapter": "Chapter 8", "section_contains": "Pointer Variable"}
-{"query": "What does the this pointer mean?", "chapter": "Chapter 9", "section_contains": "this Pointer"}
-{"query": "How do you overload the stream insertion operator?", "chapter": "Chapter 10", "section_contains": "Stream Insertion"}
-{"query": "What is inheritance between a base class and a derived class?", "chapter": "Chapter 11", "section_contains": "Base Classes"}
-{"query": "What is a virtual function?", "chapter": "Chapter 12", "section_contains": "Virtual Functions"}
-{"query": "How do you read data from a sequential file?", "chapter": "Chapter 14", "section_contains": "Sequential File"}
-{"query": "What is a sequence container?", "chapter": "Chapter 15", "section_contains": "Sequence Containers"}
-{"query": "What is a lambda expression?", "chapter": "Chapter 16", "section_contains": "Lambda"}
-{"query": "What is exception handling?", "chapter": "Chapter 17", "section_contains": "Exception"}
-{"query": "What is a class template?", "chapter": "Chapter 18", "section_contains": "Class Templates"}
-{"query": "What is a linked list?", "chapter": "Chapter 19", "section_contains": "Linked Lists"}
-{"query": "What is merge sort?", "chapter": "Chapter 20", "section_contains": "Merge Sort"}
+{"query": "What does error code 2978 mean?", "chapter": "2 Web Service error codes", "section_contains": "Web Service"}
+{"query": "What does error 21629 Already Issued mean?", "chapter": "2 Web Service error codes", "section_contains": "Web Service"}
+{"query": "What does error IA10003 mean?", "chapter": "3 MyID Identity Agent error codes", "section_contains": "Identity Agent"}
+{"query": "How do I check network connectivity for Identity Agent?", "chapter": "3 MyID Identity Agent error codes", "section_contains": "3.1"}
+{"query": "What does error -2147220729 mean?", "chapter": "4 MyID Windows and Mac client error codes", "section_contains": "Windows and Mac"}
+{"query": "What does printer error -99910012 mean?", "chapter": "5 Printer error codes", "section_contains": "Printer"}
+{"query": "What does error OA10000 mean?", "chapter": "6 MyID Operator Client error codes", "section_contains": "Operator Client"}
+{"query": "What does error 881030 mean?", "chapter": "7 MyID Client Service error codes", "section_contains": "Client Service"}
+{"query": "What does provisioning error PS2 mean?", "chapter": "8 Provisioning service error codes", "section_contains": "Provisioning"}
+{"query": "What does report designer error PD10000 mean?", "chapter": "9 MyID Report Designer error codes", "section_contains": "9.1"}
+{"query": "The message on the client does not match the wording in this manual. How should I look the failure up?", "chapter": "1 Introduction", "section_contains": "Introduction"}
+{"query": "Is Identity Agent logging off until an administrator turns it on?", "chapter": "3 MyID Identity Agent error codes", "section_contains": "Sending logs"}
+{"query": "How can a phone user email diagnostic logs to an administrator after an error?", "chapter": "3 MyID Identity Agent error codes", "section_contains": "Sending logs"}
+{"query": "Logon never finishes and the desktop client says it cannot perform the requested action. What configuration should I check?", "chapter": "4 MyID Windows and Mac client error codes", "section_contains": "Generic"}
+{"query": "The phone had a connection and then lost it. What should I look at first?", "chapter": "3 MyID Identity Agent error codes", "section_contains": "Sending logs"}
+{"query": "A card printer failed, but the screen never showed an error number. Is that normal for printer failures?", "chapter": "5 Printer error codes", "section_contains": "Printer"}
+{"query": "The client service hit an error it could not recover from. Where can I find more detail if logging is turned on?", "chapter": "7 MyID Client Service error codes", "section_contains": "Client Service"}
+{"query": "Failures while designing reports are tagged with a short prefix. What service do those come from?", "chapter": "9 MyID Report Designer error codes", "section_contains": "9.1"}
+{"query": "Can an operator approve an adjudication that they themselves submitted?", "chapter": "2 Web Service error codes", "section_contains": "Web Service"}
+{"query": "I selected a virtual smart card, but this credential profile only allows a physical card. What should I change?", "chapter": "2 Web Service error codes", "section_contains": "Web Service"}

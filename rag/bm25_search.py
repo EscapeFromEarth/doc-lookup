@@ -22,7 +22,8 @@ class BM25Index:
     """整库加载一次。k1、b 或章节变了才重建公式索引。"""
 
     def __init__(self, chunks: list[dict]):
-        self._chunks = chunks
+        # 全书的块，按入库顺序。邻近块工具按 id 在这张表里找前后文。
+        self.chunks = chunks
 
     @classmethod
     def from_collection(cls, collection) -> "BM25Index":
@@ -51,7 +52,7 @@ class BM25Index:
         b: float = 0.75,
     ) -> list[dict]:
         """返回分数从高到低的 k 块。score 是 BM25 分，不是向量距离。"""
-        pool = self._chunks
+        pool = self.chunks
         if chapter is not None:
             pool = [chunk for chunk in pool if chunk["chapter"] == chapter]
         if not pool or k <= 0:
