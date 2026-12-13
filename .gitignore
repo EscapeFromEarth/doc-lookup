@@ -1,6 +1,7 @@
 data/books/
 data/chroma/
 data/saved/
+data/traces/
 docs/
 __pycache__/
 *.pyc
