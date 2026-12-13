@@ -9,10 +9,10 @@
 - **按章节切块并检索。** 用手册书签标出章节，切成大约 1000 字一块。向量和 BM25 混合检索，权重 3:1。
 - **根据段落给出处理办法。** 标出章节和页码。手册里没有的做法不编。
 - **两个工具。** 用户要求保存时写入 `data/saved/`。需要上下文时取邻近几块，不整章返回。
-- **抽样。** 加上 `--sample` 时，把这次各步的内容和耗时写到 `data/traces/`。不加就不写。
+- **记录 trace。** 加上 `--sample` 时，把这次各步的内容和耗时写到 `data/traces/`。不加就不写。
 - **检索评测。** `eval/cases.jsonl` 有 20 题，用来看前几条有没有落到目标章。
 
-一次跑通的例子在 `examples/identity-agent-connectivity/`。问题是 Identity Agent 怎么查网络，模型调用了保存。同目录里有保存下来的回答和对应的抽样 json。
+一次跑通的例子在 `examples/identity-agent-connectivity/`。问题是 Identity Agent 怎么查网络，模型调用了保存。同目录里有保存下来的回答和对应的 trace。
 
 ## 准备
 
@@ -55,7 +55,7 @@ python -m eval.run_retrieval
 | 路径 | 作用 |
 |---|---|
 | `rag/` | 抽页、切块、向量库、BM25、RRF、混合检索、入库 |
-| `agent/` | 模型调用、两个工具、回答循环、抽样 |
+| `agent/` | 模型调用、两个工具、回答循环、trace |
 | `eval/` | 检索题和命中率 |
-| `examples/identity-agent-connectivity/` | 一次成功运行的回答和抽样 |
-| `data/books/`、`data/chroma/`、`data/saved/`、`data/traces/` | 手册、索引、保存的回答、抽样。不进仓库 |
+| `examples/identity-agent-connectivity/` | 一次成功运行的回答和 trace |
+| `data/books/`、`data/chroma/`、`data/saved/`、`data/traces/` | 手册、索引、保存的回答、trace。不进仓库 |
